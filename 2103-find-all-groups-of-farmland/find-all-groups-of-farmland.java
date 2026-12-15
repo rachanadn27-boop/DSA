@@ -17,7 +17,6 @@ class Solution {
                 ans.add(new int[]{i, j, r, c});
             }
         }
-
         return ans.toArray(new int[ans.size()][]);
     }
 }
