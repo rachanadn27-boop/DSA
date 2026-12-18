@@ -5,7 +5,7 @@ class Solution {
         for (int i = 0; i < n; i++)
             N[i + 1] = N[i] + nums[i];  // N[i] = sum(nums[:i])
         for (int i = n - 1; i >= 0; i--)
-            S[i] = S[i + 1] + cost[i];  // S[i] = sum(cost[i:])
+            S[i] = S[i + 1] + cost[i];  
 
         for (int j = 1; j <= n; j++) {
             dp[j] = Long.MAX_VALUE;
