@@ -1,12 +1,15 @@
 class Solution {
     public String kthDistinct(String[] arr, int k) {
-        Map<String, Long> count = Arrays.stream(arr)
-            .collect(Collectors.groupingBy(s -> s, Collectors.counting()));
-
-        return Arrays.stream(arr)
-            .filter(s -> count.get(s) == 1)
-            .skip(k - 1)
-            .findFirst()
-            .orElse("");
+        Map<String, Integer> freq = new HashMap<>();
+        for (String s : arr) {
+            freq.put(s, freq.getOrDefault(s, 0) + 1);
+        }
+        for (String s : arr) {
+            if (freq.get(s) == 1) {
+                k--;
+                if (k == 0) return s;
+            }
+        }
+        return "";
     }
 }
